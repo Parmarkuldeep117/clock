@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        *{
+            margin: 0;padding: 0;box-sizing: border-box;
+            color: white;
+
+
+            html,body{
+                height: 100%;
+                width: 100%;
+                background-color: black;
+                
+            }
+
+            .container{
+                height: 100vh;
+                width: 100vw;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+            }
+            
+            .clock{
+                position: relative;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                height: 200px;
+                width: 200px;
+                border: 2px solid rgb(198, 187, 187);
+                outline: 5px solid rgb(182, 176, 176);
+                border-radius: 50%;
+            }
+        
+            .clock span{
+                /* border: 2px solid red; */
+                /* border-radius: 20%; */
+                position: absolute;
+                transform: rotate(calc(30deg * var(--i)));
+                inset: 10px;
+                text-align: center;
+                
+            }
+
+            .clock span b{
+                transform: rotate(calc(-30deg * var(--i)));
+                display: flex;
+                justify-content: center;
+                align-items: center;
+            }
+            
+            .clock::before{
+                position: absolute;
+                content: "";
+                height: 10px;
+                width: 10px;
+                border-radius: 50%;
+                background-color: black;
+            }
+            .hand{
+                position: absolute;
+                display: flex;
+                justify-content: center;
+                align-items: flex-end;
+            }
+
+            .hand i{
+                position: absolute;
+                background-color: var(--clr);
+                height: var(--h);
+                width: var(--w);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="clock">
+
+            <div class="hand" id="hour" style="--clr:rgba(173, 123, 123, 0.817) ; --h:45px ; --w:5px"><i></i></div>
+            <div class="hand" id="minute"style="--clr: rgba(173, 123, 123, 0.817) ; --h:50px ; --w:3px"><i></i></div>
+            <div class="hand" id="sec" style="--clr:red ; --h:60px ; --w:2px"><i></i></div>
+            <span style="--i:1"><b>1</b></span>
+            <span style="--i:2"><b>2</b></span>
+            <span style="--i:3"><b>3</b></span>
+            <span style="--i:4"><b>4</b></span>
+            <span style="--i:5"><b>5</b></span>
+            <span style="--i:6"><b>6</b></span>
+            <span style="--i:7"><b>7</b></span>
+            <span style="--i:8"><b>8</b></span>
+            <span style="--i:9"><b>9</b></span>
+            <span style="--i:10"><b>10</b></span>
+            <span style="--i:11"><b>11</b></span>
+            <span style="--i:12"><b>12</b></span>
+        </div>
+    </div>
+
+    <script>
+        let hr = document.getElementById("hour")
+        let min = document.getElementById("minute")
+        let sec = document.getElementById("sec")
+
+        function DisplayTime(){
+            let date = new Date()
+            let hh = date.getHours()
+            let mm = date.getMinutes()
+            let ss = date.getSeconds()
+
+            let hRotate = 30*hh + mm/2;
+            let mRotate = 6*mm;
+            let sRotate = 6*ss
+            
+
+            hr.style.transform = `rotate(${hRotate}deg)`
+            min.style.transform = `rotate(${mRotate}deg)`
+            sec.style.transform = `rotate(${sRotate}deg)`
+        }
+       setInterval(DisplayTime,10)
+
+    </script>
+</body>
+</html>
